@@ -56,7 +56,7 @@ cancelled. Works on Android, iOS, desktop and web.
   internally and also yield `null`).
 * `PickCropImageOptions({source, width, height, aspectRatio, encoding, ovalCropMask, autoCrop, title, hint, confirmLabel})`:
   * `source` defaults to `const PickCropImageSourceGallery()`. Others:
-    `PickCropImageSourceCamera(preferredCameraDevice: SourceCameraDevice.rear|front)`,
+    `PickCropImageSourceCamera(preferredCameraDevice: SourceCameraDevice.rear|front, liveCameraOnWeb: false)`,
     `PickCropImageSourceMemory(bytes: uint8List)` and
     `ImageSourceAsset(name: 'assets/img/x.jpg')` (loaded with `rootBundle`).
     The last two skip the picker and go straight to the crop page.
@@ -86,6 +86,14 @@ cancelled. Works on Android, iOS, desktop and web.
   * Web: it must be triggered by a user gesture, and if the user cancels the
     browser file dialog the future may never complete — keep the UI usable
     instead of showing a blocking spinner.
+  * Web camera: by default the `image_picker` file input (mobile browsers
+    open their camera, desktop browsers a plain file dialog). With
+    `PickCropImageSourceCamera(liveCameraOnWeb: true)` a live camera page
+    (`tekartik_camera_web` `getUserMedia`, preview mirrored for the front
+    camera, capture button, close button returning null) takes a jpeg that
+    goes on to the crop page; the file input opens only when no camera can
+    be opened (none, permission refused, not https). The stream opens
+    before the page, its tracks stop when the page closes.
   * Linux/Windows/macOS: picking goes through the `tekaly_file_picker_flutter`
     file dialog (which remembers the last directory), camera or gallery alike.
   * Android/iOS: `image_picker` rules apply, so declare the usual

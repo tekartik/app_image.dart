@@ -3,7 +3,9 @@ import 'dart:js_interop';
 import 'dart:js_interop_unsafe';
 import 'dart:typed_data';
 
+import 'package:flutter/widgets.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:tekartik_app_pick_crop_image_flutter/src/camera_page_web.dart';
 import 'package:tekartik_app_pick_crop_image_flutter/src/pick_image_web.dart';
 import 'package:tekartik_app_pick_crop_image_flutter/src/picked_file.dart';
 
@@ -37,3 +39,11 @@ Future<Uint8List> readFile(String path) => throw UnsupportedError('io only');
 
 /// True if canvas kit.
 final isCanvasKit = globalContext.has('flutterCanvasKit');
+
+/// Takes a picture in a live camera page (`getUserMedia`), see
+/// [takeCameraPictureWeb]: jpeg bytes, null when closed; throws when no
+/// camera can be opened.
+Future<Uint8List?> takeCameraPicture(
+  BuildContext context, {
+  required bool front,
+}) => takeCameraPictureWeb(context, front: front);

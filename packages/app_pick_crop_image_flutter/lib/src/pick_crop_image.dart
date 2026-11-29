@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart' as image_picker;
 import 'package:material_ui/material_ui.dart';
@@ -48,13 +49,25 @@ class PickCropImageSourceCamera implements PickCropImageSource {
   /// Preferred camera device.
   final SourceCameraDevice preferredCameraDevice;
 
-  /// Pick from the camera constructor.
+  /// On the web, take the picture in a live camera page (the browser camera
+  /// through `getUserMedia`, a preview and a capture button) instead of the
+  /// file input of `image_picker`, which desktop browsers open as a plain
+  /// file dialog. When no camera can be opened (none, permission refused,
+  /// not https) the file input opens instead. Ignored on the other
+  /// platforms. False by default.
+  final bool liveCameraOnWeb;
+
+  /// Pick from the camera constructor: [preferredCameraDevice] (rear by
+  /// default), [liveCameraOnWeb] (false by default).
   const PickCropImageSourceCamera({
     this.preferredCameraDevice = SourceCameraDevice.rear,
+    this.liveCameraOnWeb = false,
   });
 
   @override
-  String toString() => 'ImageSourceCamera($preferredCameraDevice)';
+  String toString() =>
+      'ImageSourceCamera($preferredCameraDevice'
+      '${liveCameraOnWeb ? ', live on web' : ''})';
 }
 
 /// Memory source.
@@ -198,8 +211,34 @@ Future<ImageData?> pickCropImageInternal(
   options ??= PickCropImageOptions();
   var source = options.source;
   TkPickedFile? file;
-  if (source is PickCropImageSourceCamera ||
-      source is PickCropImageSourceGallery) {
+  if (source is PickCropImageSourceCamera && source.liveCameraOnWeb && kIsWeb) {
+    Uint8List? bytes;
+    var opened = true;
+    try {
+      bytes = await takeCameraPicture(
+        context,
+        front: source.preferredCameraDevice == SourceCameraDevice.front,
+      );
+    } catch (_) {
+      // No camera, permission refused, not https: the file input below.
+      opened = false;
+    }
+    if (opened) {
+      if (bytes == null || !context.mounted) {
+        return null;
+      }
+      file = TkPickedFileImage(
+        image_picker.XFile.fromData(
+          bytes,
+          mimeType: 'image/jpeg',
+          name: 'camera.jpg',
+        ),
+      );
+    }
+  }
+  if (file == null &&
+      (source is PickCropImageSourceCamera ||
+          source is PickCropImageSourceGallery)) {
     var camera =
         (source is PickCropImageSourceCamera
                 ? source

@@ -63,6 +63,12 @@ on the web, a save dialog elsewhere).
   `package:flutter/material.dart` (the two Material libraries do not mix).
 - Web: call it from a user gesture; if the user cancels the browser file
   dialog, the future may never complete.
+- Web, camera: the browser file input, which mobile browsers open on their
+  camera and desktop browsers as a plain file dialog, unless
+  `PickCropImageSourceCamera(liveCameraOnWeb: true)`: then a live camera page
+  (`getUserMedia` through `tekartik_camera_web`, mirrored preview for the front
+  camera, a capture button) takes the picture, the file input opening only
+  when no camera can be opened (none, permission refused, not https).
 - Linux, Windows, macOS: the camera source opens the file dialog too.
 - Android, iOS: the `image_picker` setup (camera and photo library usage
   descriptions in `Info.plist`).

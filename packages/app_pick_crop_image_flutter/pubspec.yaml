@@ -1,6 +1,6 @@
 name: tekartik_app_pick_crop_image_flutter
 description: Helper to pick and crop an image
-version: 0.3.0
+version: 0.3.1
 homepage:
 publish_to: none
 
@@ -36,6 +36,10 @@ dependencies:
       path: flutter_packages/file_download
 
   material_ui: ">=1.5.0"
+  tekartik_camera_web:
+    git:
+      url: https://github.com/tekartik/app_camera.dart
+      path: camera_web
 dev_dependencies:
   flutter_test:
     sdk: flutter

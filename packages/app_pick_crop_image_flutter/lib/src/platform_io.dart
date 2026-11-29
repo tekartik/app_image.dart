@@ -1,6 +1,8 @@
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter/widgets.dart';
+
 import 'package:image_picker/image_picker.dart' as image_picker;
 import 'package:tekaly_file_picker_flutter/file_picker_flutter.dart';
 import 'package:tekartik_app_platform/app_platform.dart';
@@ -44,3 +46,9 @@ Future<Uint8List> readFile(String path) => File(path).readAsBytes();
 
 /// True if canvas kit.
 const isCanvasKit = true;
+
+/// Live camera page, web only: throws [UnsupportedError].
+Future<Uint8List?> takeCameraPicture(
+  BuildContext context, {
+  required bool front,
+}) => throw UnsupportedError('live camera on the web only');
