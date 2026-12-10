@@ -1,6 +1,6 @@
 name: tekartik_app_pick_crop_image_flutter
 description: Helper to pick and crop an image
-version: 0.3.1
+version: 0.3.2
 homepage:
 publish_to: none
 
@@ -15,6 +15,8 @@ dependencies:
   extended_image: '>=9.0.0'
   extended_image_library: '>=4.0.2'
   web: '>=0.4.1'
+  # 0.8 until file_selector takes cross_file 0.4 (desktop_drop 0.9 does).
+  desktop_drop: '>=0.8.4'
   image:
   tekartik_app_image_web:
     git:

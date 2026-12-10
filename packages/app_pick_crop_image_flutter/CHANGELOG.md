@@ -1,3 +1,12 @@
+## 0.3.2
+
+* Image input before the crop page: `ImageDropTarget` (an image file dropped,
+  `desktop_drop`: the desktops and the web), `ImagePasteListener` (an image
+  pasted, the page's `paste` event: web only), `readClipboardImage()` and
+  `clipboardImageSupported` (a *Paste* button: `navigator.clipboard.read()`
+  on the web), `PickedImageBytes`; their bytes go to
+  `PickCropImageSourceMemory`.
+
 ## 0.3.1
 
 * `PickCropImageSourceCamera(liveCameraOnWeb: true)`: on the web, a live camera

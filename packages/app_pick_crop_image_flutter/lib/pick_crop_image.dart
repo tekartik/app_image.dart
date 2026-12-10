@@ -1,4 +1,12 @@
 //export 'package:image_picker/image_picker.dart' show ImageSource, CameraDevice;
+export 'src/image_input.dart'
+    show
+        ImageDropTarget,
+        ImagePasteListener,
+        PickedImageBytes,
+        clipboardImageSupported,
+        pickedImageMimeType,
+        readClipboardImage;
 export 'src/import_image.dart'
     show
         ImageEncodingPng,
