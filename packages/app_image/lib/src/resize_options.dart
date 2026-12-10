@@ -18,12 +18,18 @@ class ResizeOptions {
   /// Encoding
   final ImageEncoding encoding;
 
+  /// The color painted under the image (`0xAARRGGBB`), none by default
+  /// (transparent): `0xFFFFFFFF` for a JPEG of an image with transparency,
+  /// which comes out black otherwise (JPEG has no alpha).
+  final int? backgroundColor;
+
   /// Resize options
   ResizeOptions({
     required this.width,
     required this.height,
     this.cropRect,
     this.encoding = const ImageEncodingPng(),
+    this.backgroundColor,
   });
 
   @override
@@ -33,6 +39,8 @@ class ResizeOptions {
       if (height != null) 'height': height,
       if (cropRect != null) 'cropRect': cropRect,
       'encoding': encoding,
+      if (backgroundColor != null)
+        'backgroundColor': '0x${backgroundColor!.toRadixString(16)}',
     }.toString();
   }
 }

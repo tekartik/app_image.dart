@@ -30,12 +30,17 @@ class ImageComposerData {
   /// Image encoding
   final ImageEncoding encoding;
 
+  /// The color painted under the layers (`0xAARRGGBB`), none by default
+  /// (transparent).
+  final int? backgroundColor;
+
   /// Compose image data
   ImageComposerData({
     required this.layers,
     required this.width,
     required this.height,
     required this.encoding,
+    this.backgroundColor,
   });
 }
 
@@ -78,6 +83,18 @@ Future<ImageData> composeImage(ImageComposerData data) async {
       numChannels: 4, // 4 needed for transparency
       //    backgroundColor: devWarning(impl.ColorUint32.rgba(255, 0, 0, 255))
     );
+    var background = data.backgroundColor;
+    if (background != null) {
+      impl.fill(
+        image!,
+        color: impl.ColorRgba8(
+          (background >> 16) & 0xff,
+          (background >> 8) & 0xff,
+          background & 0xff,
+          (background >> 24) & 0xff,
+        ),
+      );
+    }
 
     fullImageDestination = Rect<double>.fromLTWH(
       0,

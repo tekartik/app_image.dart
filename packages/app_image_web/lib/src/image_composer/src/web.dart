@@ -17,6 +17,10 @@ Future<ImageData> composeImage(ImageComposerData data) async {
   late Rect<double> fullImageDestination;
   void initCanvas() {
     canvas = OffscreenCanvas(width!, height!);
+    var background = data.backgroundColor;
+    if (background != null) {
+      canvas!.fillColor(background);
+    }
     fullImageDestination = Rect<double>.fromLTWH(
       0,
       0,

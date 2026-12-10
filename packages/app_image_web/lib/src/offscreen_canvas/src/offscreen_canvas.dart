@@ -214,6 +214,23 @@ class OffscreenCanvas {
     return blob;
   }
 
+  /// Fills the whole canvas with [color] (`0xAARRGGBB`).
+  void fillColor(int color) {
+    var style =
+        'rgba(${(color >> 16) & 0xff}, ${(color >> 8) & 0xff}, '
+        '${color & 0xff}, ${((color >> 24) & 0xff) / 255})';
+    var context = canvasRenderingContext2D;
+    if (context != null) {
+      context
+        ..fillStyle = style.toJS
+        ..fillRect(0, 0, width, height);
+    } else {
+      offscreenCanvasRenderingContext2D!
+        ..fillStyle = style.toJS
+        ..fillRect(0, 0, width, height);
+    }
+  }
+
   /// Draw image to rect.
   void drawImageToRect(
     OffscreenCanvas offscreenCanvas,

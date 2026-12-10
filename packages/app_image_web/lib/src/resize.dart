@@ -13,6 +13,7 @@ Future<ImageData> universalResizeTo(
     width: options.width,
     height: options.height,
     encoding: options.encoding,
+    backgroundColor: options.backgroundColor,
     layers: [
       ImageLayerData(
         source: ImageSource.bytes(bytes),
