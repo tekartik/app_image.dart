@@ -39,14 +39,30 @@ Future<PickedImageBytes?> readClipboardImage() async {
   return null;
 }
 
-/// Listens to the `paste` events of the page: [onImage] with its first
-/// image file, the event then cancelled when [onImage] takes it.
-Object? listenPastedImages(bool Function(PickedImageBytes image) onImage) {
+/// Whether [target] takes a text pasted.
+bool _isTextField(web.EventTarget? target) =>
+    target != null &&
+    (target.isA<web.HTMLInputElement>() ||
+        target.isA<web.HTMLTextAreaElement>() ||
+        (target.isA<web.HTMLElement>() &&
+            (target as web.HTMLElement).isContentEditable));
+
+/// Listens to the `paste` events of the page while [isEnabled]: [onImage]
+/// with its first image file, the event then cancelled. A text pasted in a
+/// text field with its picture (the cells of a spreadsheet) is left to it.
+Object? listenPastedImages(
+  void Function(PickedImageBytes image) onImage, {
+  required bool Function() isEnabled,
+}) {
   void onPaste(web.Event event) {
-    var files = (event as web.ClipboardEvent).clipboardData?.files;
-    if (files == null) {
+    var data = (event as web.ClipboardEvent).clipboardData;
+    if (data == null || !isEnabled()) {
       return;
     }
+    if (_isTextField(event.target) && data.getData('text/plain').isNotEmpty) {
+      return;
+    }
+    var files = data.files;
     for (var i = 0; i < files.length; i++) {
       var file = files.item(i);
       if (file == null) {

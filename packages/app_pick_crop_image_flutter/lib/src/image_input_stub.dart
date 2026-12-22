@@ -7,8 +7,10 @@ bool get clipboardImageSupported => false;
 Future<PickedImageBytes?> readClipboardImage() async => null;
 
 /// No paste event but on the web.
-Object? listenPastedImages(bool Function(PickedImageBytes image) onImage) =>
-    null;
+Object? listenPastedImages(
+  void Function(PickedImageBytes image) onImage, {
+  required bool Function() isEnabled,
+}) => null;
 
 /// No paste event but on the web.
 void cancelPastedImages(Object? subscription) {}

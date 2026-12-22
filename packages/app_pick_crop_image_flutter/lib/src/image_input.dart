@@ -95,9 +95,9 @@ class _ImageDropTargetState extends State<ImageDropTarget> {
 
 /// Calls [onImage] when an image is pasted (Ctrl+V, Cmd+V, the browser's
 /// *Paste*) while [child] is shown: the page's `paste` event on the web,
-/// its first image file; a paste without image is left to the text
-/// fields. Nothing on the other platforms (Flutter's clipboard reads text
-/// only).
+/// its first image file; a paste without image, or of a text with its picture
+/// (the cells of a spreadsheet), is left to the text fields. Nothing on the
+/// other platforms (Flutter's clipboard reads text only).
 class ImagePasteListener extends StatefulWidget {
   /// Called with the image pasted.
   final ValueChanged<PickedImageBytes> onImage;
@@ -126,13 +126,13 @@ class _ImagePasteListenerState extends State<ImagePasteListener> {
   @override
   void initState() {
     super.initState();
+    bool isEnabled() => mounted && widget.enable;
     _subscription = platform.listenPastedImages((image) {
-      if (mounted && widget.enable) {
+      // Its bytes read since the paste.
+      if (isEnabled()) {
         widget.onImage(image);
-        return true;
       }
-      return false;
-    });
+    }, isEnabled: isEnabled);
   }
 
   @override
